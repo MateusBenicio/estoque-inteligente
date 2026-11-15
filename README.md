@@ -25,3 +25,12 @@ ter produtos desperdiçados.
 ## Estado atual
 
 Configuração inicial concluída. Funcionalidades em desenvolvimento.
+
+## Como executar
+
+É necessário ter Node.js e npm instalados na máquina.
+
+1. Abra um terminal na pasta do projeto
+2. Execute `npm install` para instalar dependências
+3. Execute `npm run dev` para iniciar o servidor de desenvolvimento.
+4. Abra no navegador o endereço exibido no terminal
