@@ -12,7 +12,6 @@ ter produtos desperdiçados.
 
 ## Funcionalidades planejadas
 
-- Controlar quantidades
 - Acompanhar validades
 - Criar uma lista de compras com cálculo do total
 
@@ -24,7 +23,10 @@ ter produtos desperdiçados.
 
 ## Estado atual
 
-Configuração inicial concluída. Funcionalidades em desenvolvimento.
+- Cadastrar, editar e remover produtos do estoque.
+- Acompanhar a quantidade atual e o estoque mínimo de cada produto.
+- Ver quantos produtos são cadastrados e quantos abaixo do mínimo.
+- Salvar o estoque no navegador e recuperar a lista ao recarregar a página
 
 ## Como executar
 
