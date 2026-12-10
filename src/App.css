@@ -182,3 +182,38 @@
     border-right-color: var(--border);
   }
 }
+
+#center > div {
+  width: min(100%, 680px);
+  padding-inline: 16px;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+#center form,
+#center form label {
+  display: grid;
+  gap: 6px;
+}
+
+#center form {
+  margin-block: 16px;
+}
+
+#center input,
+#center button {
+  font: inherit;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+#center button[aria-pressed] {
+  margin: 16px 8px 16px 0;
+}
+
+#center button[aria-pressed='true'] {
+  background: var(--accent-bg);
+  border-color: var(--accent);
+  color: var(--text-h);
+}

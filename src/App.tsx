@@ -12,13 +12,13 @@ function formatarNomeProduto(nome: string) {
 function App() {
 
   const [produtos, setProdutos] = useState<Produto[]>(() => {
-    const dadosSalvos = localStorage.getItem("produtos")
+  const dadosSalvos = localStorage.getItem("produtos")
 
     if (dadosSalvos === null) {
       return []
     }
 
-    const produtosSalvos: Produto[] = JSON.parse(dadosSalvos)
+  const produtosSalvos: Produto[] = JSON.parse(dadosSalvos)
 
     return produtosSalvos.map(produto => ({
       ...produto,
@@ -30,6 +30,7 @@ function App() {
   useEffect(() => {localStorage.setItem("produtos", JSON.stringify(produtos))}, [produtos])
 
   const [produtoEmEdicao, setProdutoEmEdicao] = useState<Produto | null>(null)
+  const [abaAtiva, setAbaAtiva] = useState<'estoque' | 'compras'>('estoque')
   const estoqueBaixo = produtos.some(produto => produto.quantidade < produto.estoqueMinimo);
   const produtosAbaixoDoMinimo = produtos.filter(produto => produto.quantidade < produto.estoqueMinimo);
 
@@ -49,7 +50,24 @@ function App() {
             O Estoque Inteligente tem por objetivo resolver os seguintes problemas: dinheiro gasto à toa em itens repetidos, 
             esquecer de comprar itens que estão em falta e produtos estragados.
           </p>
-          <h2>Meu estoque</h2>
+
+          <button 
+          type="button"
+          aria-pressed={abaAtiva === 'estoque'} 
+          onClick={() => setAbaAtiva('estoque')}>
+            Meu Estoque
+          </button>
+
+          <button 
+          type="button"
+          aria-pressed={abaAtiva === 'compras'}
+          onClick={() => setAbaAtiva('compras')}>
+            Lista de Compras
+          </button>
+
+          <section hidden={abaAtiva !== 'estoque'}>
+            <h2>Meu estoque</h2>
+          
 
           <form onSubmit={evento => {
             evento.preventDefault()
@@ -174,15 +192,19 @@ function App() {
               <button type="submit">Salvar</button>
             </form>
           )}
-
+          
           <ListaProdutos
             produtos={produtos}
             aoEditar={produto => setProdutoEmEdicao(produto)}
             aoRemover={removerProduto}
           />
-
+          
           {estoqueBaixo && <p>Estoque baixo: adicione à lista de compras</p>}
-
+          </section>
+          <section hidden={abaAtiva !== 'compras'}>
+            <h2>Lista de compras</h2>
+            <p>Produtos abaixo do mínimo: {produtosAbaixoDoMinimo.length}</p>
+          </section>
         </div>
         
       </section>
